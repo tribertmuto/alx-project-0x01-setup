@@ -2,14 +2,14 @@ import React, { useState } from 'react';
 import Header from '@/components/layout/Header';
 import UserCard from '@/components/common/UserCard';
 import UserModal from '@/components/common/UserModal';
-import { UserProps, UserData } from '@/interfaces';
+import { UserProps } from '@/interfaces';
 
-const Users: React.FC<{ users: UserProps[] }> = ({ users }) => {
+const Users: React.FC<{ posts: UserProps[] }> = ({ posts }) => {
   const [isModalOpen, setModalOpen] = useState(false);
-  const [newUser, setNewUser] = useState<UserData | null>(null);
+  const [newUser, setNewUser] = useState<UserProps | null>(null);
 
-  const handleAddUser = (user: UserData) => {
-    setNewUser({ ...user, id: users.length + 1 });
+  const handleAddUser = (post: UserProps) => {
+    setNewUser({ ...post, id: posts.length + 1 });
   };
 
   return (
@@ -26,7 +26,7 @@ const Users: React.FC<{ users: UserProps[] }> = ({ users }) => {
           </button>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {users?.map((user: UserProps, key: number) => (
+          {posts?.map((user: UserProps, key: number) => (
             <UserCard key={key} {...user} />
           ))}
         </div>
@@ -41,11 +41,11 @@ const Users: React.FC<{ users: UserProps[] }> = ({ users }) => {
 
 export async function getStaticProps() {
   const response = await fetch("https://jsonplaceholder.typicode.com/users")
-  const users = await response.json()
+  const posts = await response.json()
 
   return {
     props: {
-      users
+      posts
     }
   }
 }
